@@ -1,34 +1,24 @@
 import type { AvalonAction, AvalonView } from "./avalon.js";
 import type { BombCatAction, BombCatView } from "./bombCat.js";
-import type { CatapultAction, CatapultView } from "./catapult.js";
 import type { HoldemAction, HoldemView } from "./holdem.js";
-import type { IcecoolAction, IcecoolView } from "./icecool.js";
-import type { JengaAction, JengaView } from "./jenga.js";
 import type { MidwayAction, MidwayView } from "./midway.js";
-import type { MoyuAction, MoyuView } from "./moyu.js";
 import type { LiarsBarAction, LiarsBarView } from "./liarsBar.js";
 import type { NumberBombAction, NumberBombView } from "./numberBomb.js";
-import type { QuestAction, QuestView } from "./quest.js";
 import type { UndercoverAction, UndercoverView } from "./undercover.js";
 import type { UnoAction, UnoView } from "./uno.js";
 import type { WerewolfAction, WerewolfView } from "./werewolf.js";
 
 export * from "./avalon.js";
 export * from "./bombCat.js";
-export * from "./catapult.js";
 export * from "./holdem.js";
-export * from "./icecool.js";
-export * from "./jenga.js";
 export * from "./liarsBar.js";
 export * from "./midway.js";
-export * from "./moyu.js";
 export * from "./numberBomb.js";
-export * from "./quest.js";
 export * from "./undercover.js";
 export * from "./uno.js";
 export * from "./werewolf.js";
 
-export type GameId = "numberBomb" | "undercover" | "bombCat" | "liarsBar" | "uno" | "jenga" | "werewolf" | "avalon" | "quest" | "midway" | "moyu" | "icecool" | "catapult" | "holdem";
+export type GameId = "numberBomb" | "undercover" | "bombCat" | "liarsBar" | "uno" | "werewolf" | "avalon" | "midway" | "holdem";
 
 export interface GameMeta {
   id: GameId;
@@ -72,72 +62,6 @@ export const GAMES: Record<GameId, GameMeta> = {
       "筹码输光就出局，最后赢走所有筹码的人获胜。",
     ],
     color: "#0b6e4f",
-  },
-  moyu: {
-    id: "moyu",
-    name: "工位摸鱼",
-    emoji: "🐟",
-    tagline: "老板来查岗了！快升级隔板",
-    description:
-      "实时合作生存，玩法参考《猛鬼宿舍》。每人一个工位，坐着就能摸鱼赚钱，用来升级隔板、摸鱼装备和桌面炮台。老板开完早会就开始巡查敲隔板，撑到 18:00 下班就赢。",
-    minPlayers: 5,
-    maxPlayers: 8,
-    duration: "约 6 分钟",
-    tags: ["实时", "合作", "生存经营"],
-    rules: [
-      "每人分到一个工位。从 09:00 开始，每秒自动摸到 🐟 摸鱼币，装备越好摸得越多。整局约 5 分半，到 18:00 下班。",
-      "前 30 秒老板在开早会，抓紧升级。之后老板会挑一个工位走过去（要走 4 秒，所有人都能看到他去哪），站在隔板前一直敲。",
-      "隔板被敲烂，这个工位的人就被抓了，只能围观。老板接着找下一家；在一家敲了 30 秒还敲不开，也会换人。",
-      "🪵 隔板：升级加耐久。💻 摸鱼装备：升级加收入。📎 桌面炮台：老板在你工位前时每秒打他，伤害随等级提升。",
-      "🔧 修隔板：花钱恢复 30% 耐久，每人每 10 秒能修一次，可以帮同事修。",
-      "☕ 递咖啡：老板在敲隔板时，任何人花 50 币请他喝咖啡，他会发呆 5 秒不敲（炮台照打），全场共用 30 秒冷却。",
-      "老板每 40 秒升一级，越来越凶、血越来越厚。血量低于 30% 会回办公室喝茶回满血，一局最多回去 2 次，之后就硬刚到底。",
-      "撑到 18:00 下班，或者用炮台把老板打到 0 血气走他，没被抓的人都赢；所有人都被抓，老板赢。",
-    ],
-    color: "#0f766e",
-  },
-  icecool: {
-    id: "icecool",
-    name: "冰企鹅",
-    emoji: "🐧",
-    tagline: "弹企鹅穿门抓鱼，别被老师撞到",
-    description:
-      "ICECOOL 风格的弹企鹅桌游。立体迷宫一样的企鹅学校，轮流弹自己的企鹅，钻过门洞抓到自己颜色的鱼；每轮有一个人当老师，弹企鹅去撞学生。手眼协调、欢乐拉满，老少皆宜。",
-    minPlayers: 2,
-    maxPlayers: 6,
-    duration: "10~20 分钟",
-    tags: ["3D", "物理弹射", "手眼协调"],
-    rules: [
-      "企鹅学校有 6 个房间，房间之间的墙上开了 7 扇门。每轮每个学生有 3 条自己颜色的鱼，挂在随机的 3 扇门上。",
-      "轮流弹企鹅：在自己的企鹅附近按住，往反方向拉（像弹弓），松手就弹出去。拉得越远弹得越猛，拉回企鹅身边松手可以取消。",
-      "弹之前可以选“左拐 / 直线 / 右拐”，企鹅会滑出一道弧线，绕过门柱钻进斜对面的门。",
-      "企鹅钻过挂着自己的鱼的门就抓到这条鱼，被别人撞过去也算。企鹅之间、企鹅和墙都会真实地反弹。",
-      "每轮有一个人当老师（🎓），从操场出发。轮到老师时，老师的企鹅撞到学生就算抓住，每个学生每轮只会被抓一次；学生撞老师没关系。",
-      "有学生抓齐 3 条鱼、老师抓住所有学生、或者一轮弹满次数，这一轮就结束。每人轮流当一次老师。",
-      "每条鱼 1 分，老师每抓住一个学生 1 分。所有人都当过老师后，总分最高的人获胜。",
-    ],
-    color: "#3b9fd8",
-  },
-  catapult: {
-    id: "catapult",
-    name: "投石大战",
-    emoji: "🏯",
-    tagline: "自己搭城堡，投石机砸翻对面",
-    description:
-      "Catapult Feud 风格的对战。每人先用 16 块砖在自己的地块上搭一座立体城堡、安排 3 个士兵，然后轮流调角度和力度发射石弹。真实物理，砖块会被砸飞、城楼会塌，士兵倒下就阵亡，非常解压。",
-    minPlayers: 2,
-    maxPlayers: 4,
-    duration: "10~15 分钟",
-    tags: ["3D", "物理弹射", "对抗"],
-    rules: [
-      "搭建：每人有一块 5 × 3 格的地块、16 块砖和 3 个士兵。点格子往上叠砖（每格最多 4 层），再把士兵放到格子上，士兵会站在那一格最上面。大家同时搭，搭好之前互相看不到。",
-      "也可以直接选一个现成的城堡（城墙、瞭望塔、碉堡、迷魂阵）或者随机搭一个，再自己改。",
-      "对战：轮流发射。调好左右方向、仰角和力度，屏幕上会显示石弹前半段的飞行路线，后半段要靠自己估。",
-      "石弹、砖块、士兵都按真实物理运动：砸到砖块会把它撞飞，城楼被砸空会塌，士兵会被撞倒或者摔下去。",
-      "士兵倒下、从原来的位置摔下半格以上、或者飞出场地就算阵亡。也可能把自己人砸倒，小心别打太近。",
-      "士兵全部阵亡的人出局，最后还有士兵的人获胜。每人最多发射 10 次，打完还没分出胜负就比剩下的士兵数，一样多算平局。",
-    ],
-    color: "#8d6e3f",
   },
   midway: {
     id: "midway",
@@ -184,27 +108,6 @@ export const GAMES: Record<GameId, GameMeta> = {
     ],
     color: "#1f4e79",
   },
-  quest: {
-    id: "quest",
-    name: "秘境闯关",
-    emoji: "⛩️",
-    tagline: "3D 实时合作，一起穿过浮空岛",
-    description:
-      "卡通渲染的 3D 浮空岛冒险。大家同时在线、各自操控角色：跳石柱、一起踩机关打开结界、躲开史莱姆、从高台滑翔过深渊，全员到达神像就算通关。",
-    minPlayers: 2,
-    maxPlayers: 6,
-    duration: "5~10 分钟",
-    tags: ["3D", "实时合作", "闯关"],
-    rules: [
-      "左半边屏幕按住拖动是摇杆，右半边拖动转视角；电脑上用 WASD / 方向键移动，空格跳跃，鼠标拖动转视角。",
-      "跳跃按钮在右下角。人在空中时再按一次跳跃，打开风之翼滑翔，再按一次收起。",
-      "第一段：跳过石柱到第二座岛。岛上有两块机关石板，需要两个人同时站上去才能打开石桥上的结界。",
-      "第二段：过桥后小心史莱姆，被撞到会被弹开。顺着石台跳上高台。",
-      "第三段：从高台跳下并打开风之翼，滑翔到最后一座岛。掉下去会回到当前岛重来。",
-      "所有人同时站进神像前的光圈就算通关。路上的星辉水晶捡得越多，评价越高。",
-    ],
-    color: "#2fb5a3",
-  },
   werewolf: {
     id: "werewolf",
     name: "狼人杀",
@@ -245,26 +148,6 @@ export const GAMES: Record<GameId, GameMeta> = {
       "第一个出完手牌的人获胜。本版本不能叠加 +2 / +4，也不能质疑 +4。",
     ],
     color: "#e8333a",
-  },
-  jenga: {
-    id: "jenga",
-    name: "层层叠",
-    emoji: "🧱",
-    tagline: "3D 木塔，手一抖就塌",
-    description: "18 层木塔，大家轮流抽出一根木块放到塔顶。拖动可以转着看，抽的时候比拼手稳，推倒塔的人输。",
-    minPlayers: 2,
-    maxPlayers: 8,
-    duration: "5~15 分钟",
-    tags: ["3D", "手稳", "惩罚游戏"],
-    rules: [
-      "塔有 18 层，每层 3 根木块，相邻两层方向交错。单指拖动旋转视角，双指 / 滚轮缩放。",
-      "轮到你时，点一根木块选中，再点“抽出”。抽出的木块会自动放到塔顶。",
-      "最上面一层完整层和它上面的木块不能抽。",
-      "抽的时候会出现一个来回摆动的指针，指针越靠近中间时按下，手越稳，越不容易塌。",
-      "一层只剩一边的木块必倒；只剩中间一根还能撑住。越往下抽、塔越空越高，越容易塌。",
-      "把塔推倒的人输，可以配合惩罚：表演节目、喝一杯、说一个秘密……",
-    ],
-    color: "#c8873a",
   },
   liarsBar: {
     id: "liarsBar",
@@ -345,9 +228,9 @@ export const GAMES: Record<GameId, GameMeta> = {
 };
 
 /** 首页展示顺序 */
-export const GAME_ORDER: GameId[] = ["holdem", "icecool", "catapult", "moyu", "midway", "avalon", "quest", "werewolf", "uno", "jenga", "liarsBar", "bombCat", "numberBomb", "undercover"];
+export const GAME_ORDER: GameId[] = ["holdem", "midway", "avalon", "werewolf", "uno", "liarsBar", "bombCat", "numberBomb", "undercover"];
 
-export type GameView = AvalonView | NumberBombView | UndercoverView | BombCatView | LiarsBarView | UnoView | JengaView | WerewolfView | QuestView | MidwayView | MoyuView | IcecoolView | CatapultView | HoldemView;
+export type GameView = AvalonView | NumberBombView | UndercoverView | BombCatView | LiarsBarView | UnoView | WerewolfView | MidwayView | HoldemView;
 export type GameAction =
   | AvalonAction
   | NumberBombAction
@@ -355,11 +238,6 @@ export type GameAction =
   | BombCatAction
   | LiarsBarAction
   | UnoAction
-  | JengaAction
   | WerewolfAction
-  | QuestAction
   | MidwayAction
-  | MoyuAction
-  | IcecoolAction
-  | CatapultAction
   | HoldemAction;

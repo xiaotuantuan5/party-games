@@ -6,7 +6,6 @@ import { BombCat } from "./games/BombCat";
 import { Holdem } from "./games/Holdem";
 import { LiarsBar } from "./games/LiarsBar";
 import { Midway } from "./games/Midway";
-import { Moyu } from "./games/Moyu";
 import { NumberBomb } from "./games/NumberBomb";
 import { Undercover } from "./games/Undercover";
 import { Uno } from "./games/Uno";
@@ -18,20 +17,9 @@ import { ThrowLayer } from "./throw";
 import { Victory } from "./victory";
 import { useRun, type GameProps } from "./ui";
 
-// 3D 层层叠依赖 three.js 和物理引擎，体积较大，进入游戏时才加载
-const Jenga = lazy(() => import("./games/Jenga").then((m) => ({ default: m.Jenga })));
-// 冰企鹅、投石大战同样是 3D（投石大战还带物理引擎），进入游戏时才加载
-const Icecool = lazy(() => import("./games/Icecool").then((m) => ({ default: m.Icecool })));
-const Catapult = lazy(() => import("./games/Catapult").then((m) => ({ default: m.Catapult })));
-// 秘境闯关同样是 3D，进入游戏时才加载
-const Quest = lazy(() => import("./games/Quest").then((m) => ({ default: m.Quest })));
-
-// 单人游戏同样依赖 three.js，点开时才加载
-const SpaceShooter = lazy(() => import("./solo/SpaceShooter").then((m) => ({ default: m.SpaceShooter })));
-const Stickman = lazy(() => import("./solo/Stickman").then((m) => ({ default: m.Stickman })));
 const Tarot = lazy(() => import("./solo/Tarot").then((m) => ({ default: m.Tarot })));
 
-const NEW_GAMES: GameId[] = ["holdem", "icecool", "catapult", "moyu", "midway", "avalon", "quest"];
+const NEW_GAMES: GameId[] = ["holdem", "midway", "avalon"];
 
 export function App() {
   const { room, me, connected, notice, clearNotice, actions } = useParty();
@@ -40,8 +28,6 @@ export function App() {
   if (solo) {
     return (
       <Suspense fallback={<div className="solo-loading">🚀 正在加载…</div>}>
-        {solo === "spaceShooter" && <SpaceShooter onExit={() => setSolo(null)} />}
-        {solo === "stickman" && <Stickman onExit={() => setSolo(null)} />}
         {solo === "tarot" && <Tarot onExit={() => setSolo(null)} />}
       </Suspense>
     );
@@ -60,10 +46,9 @@ export function App() {
       ) : (
         <RoomAvatars room={room}>
           <RoomScreen room={room} me={me} actions={actions} />
-          {/* 秘境闯关是全屏 3D，没有可以点的头像，不显示道具按钮，但被砸时仍有满屏特效 */}
           {/* key：再来一局时重新计数，只在亲眼看到一局结束时播放 */}
           <Victory key={room.gameNo} room={room} me={me} />
-          <ThrowLayer room={room} me={me} allowArm={room.game?.gameId !== "quest"} />
+          <ThrowLayer room={room} me={me} />
         </RoomAvatars>
       )}
     </div>
@@ -351,15 +336,6 @@ function RoomScreen({ room, me, actions }: GameProps) {
     actions.leave();
   };
 
-  // 实时 3D 游戏需要整块屏幕，自己管理菜单和结算界面
-  if (room.game?.gameId === "quest") {
-    return (
-      <Suspense fallback={<div className="solo-loading">⛩️ 正在进入秘境…</div>}>
-        <Quest key={room.gameNo} room={room} me={me} actions={actions} onLeave={leave} />
-      </Suspense>
-    );
-  }
-
   const n = room.players.length;
   const need = meta.minPlayers - n;
   const tooMany = n > meta.maxPlayers;
@@ -405,22 +381,6 @@ function RoomScreen({ room, me, actions }: GameProps) {
               {room.game.gameId === "werewolf" && <Werewolf room={room} me={me} actions={actions} />}
               {room.game.gameId === "avalon" && <Avalon room={room} me={me} actions={actions} />}
               {room.game.gameId === "midway" && <Midway room={room} me={me} actions={actions} />}
-              {room.game.gameId === "moyu" && <Moyu room={room} me={me} actions={actions} />}
-              {room.game.gameId === "icecool" && (
-                <Suspense fallback={<p className="hint center">正在铺冰面…</p>}>
-                  <Icecool room={room} me={me} actions={actions} />
-                </Suspense>
-              )}
-              {room.game.gameId === "catapult" && (
-                <Suspense fallback={<p className="hint center">正在运石头…</p>}>
-                  <Catapult room={room} me={me} actions={actions} />
-                </Suspense>
-              )}
-              {room.game.gameId === "jenga" && (
-                <Suspense fallback={<p className="hint center">正在搭木塔…</p>}>
-                  <Jenga room={room} me={me} actions={actions} />
-                </Suspense>
-              )}
             </div>
 
             {room.game.phase === "ended" ? (

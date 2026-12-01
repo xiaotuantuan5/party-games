@@ -152,7 +152,7 @@ interface ScreenHit {
   from: string;
 }
 
-export function ThrowLayer({ room, me, allowArm }: { room: RoomView; me: string; allowArm: boolean }) {
+export function ThrowLayer({ room, me }: { room: RoomView; me: string }) {
   const myName = room.players.find((p) => p.id === me)?.name ?? "";
   const canThrow = canThrowProps(myName);
   const [open, setOpen] = useState(false);
@@ -177,8 +177,8 @@ export function ThrowLayer({ room, me, allowArm }: { room: RoomView; me: string;
   }, []);
 
   useEffect(() => {
-    if (!canThrow || !allowArm) close();
-  }, [canThrow, allowArm, close]);
+    if (!canThrow) close();
+  }, [canThrow, close]);
 
   useEffect(() => {
     if (!open) return;
@@ -352,7 +352,7 @@ export function ThrowLayer({ room, me, allowArm }: { room: RoomView; me: string;
         </>
       )}
 
-      {canThrow && allowArm && !open && (
+      {canThrow && !open && (
         <button type="button" className="throw-toggle" title="扔道具" onClick={() => setOpen(true)}>
           🍅
         </button>
