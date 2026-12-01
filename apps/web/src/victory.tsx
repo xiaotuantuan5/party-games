@@ -41,26 +41,11 @@ function ceremonyFor(g: GameView, room: RoomView): Ceremony | null {
     case "numberBomb":
       c = { winners: others(room, g.loserId), title: "躲过炸弹！", sub: g.loserId ? `💣 ${name(g.loserId)} 踩中了炸弹` : undefined, theme: "team" };
       break;
-    case "jenga":
-      c = { winners: others(room, g.loserId), title: "稳如泰山！", sub: g.loserId ? `🧱 ${name(g.loserId)} 推倒了塔` : undefined, theme: "team" };
-      break;
     case "bombCat":
     case "liarsBar":
     case "uno":
     case "holdem":
       c = { winners: g.winnerId ? [g.winnerId] : [], title: "", theme: "gold" };
-      break;
-    case "catapult":
-    case "icecool":
-      c = { winners: g.winnerIds, title: g.winnerIds.length > 1 ? "并列第一！" : "", theme: "gold" };
-      break;
-    case "moyu":
-      c = {
-        winners: g.result?.winners ?? [],
-        title: g.result?.outcome === "bossDown" ? "老板被打跑了！" : "准点下班！",
-        sub: "🐟 摸鱼成功的打工人",
-        theme: "team",
-      };
       break;
     case "midway":
       c = {
@@ -90,9 +75,6 @@ function ceremonyFor(g: GameView, room: RoomView): Ceremony | null {
         sub: g.reveal ? `平民词「${g.reveal.civilianWord}」· 卧底词「${g.reveal.undercoverWord}」` : undefined,
         theme: g.winner === "undercover" ? "evil" : "team",
       };
-      break;
-    case "quest":
-      c = { winners: g.order, title: "全员通关！", sub: "⛩ 秘境已被征服", theme: "team" };
       break;
     default:
       return null;
